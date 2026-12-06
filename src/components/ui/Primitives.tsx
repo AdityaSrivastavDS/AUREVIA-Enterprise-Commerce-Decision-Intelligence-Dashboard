@@ -13,6 +13,8 @@ export interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
   badge?: React.ReactNode;
   actions?: React.ReactNode;
   glow?: boolean;
+  titleClassName?: string;
+  subtitleClassName?: string;
 }
 
 export function GlassCard({
@@ -21,6 +23,8 @@ export function GlassCard({
   badge,
   actions,
   glow = false,
+  titleClassName,
+  subtitleClassName,
   className,
   children,
   ...rest
@@ -39,14 +43,14 @@ export function GlassCard({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               {title && (
-                <h3 className="text-[15px] font-semibold tracking-tight text-ink-primary">
+                <h3 className={cn("text-[15px] font-semibold tracking-tight text-ink-primary", titleClassName)}>
                   {title}
                 </h3>
               )}
               {badge}
             </div>
             {subtitle && (
-              <p className="mt-0.5 text-xs text-ink-muted">{subtitle}</p>
+              <p className={cn("mt-0.5 text-xs text-ink-muted", subtitleClassName)}>{subtitle}</p>
             )}
           </div>
           {actions && <div className="flex items-center gap-1.5">{actions}</div>}

@@ -166,14 +166,16 @@ export const DecisionIntelligencePage: React.FC<{ bootstrap: ExecutiveBootstrap 
           className="xl:col-span-7"
           title="Analytical Assistant (Deterministic Rule-Based Engine)"
           subtitle="Answers executive questions strictly from reconciled Olist metrics — requires zero external paid LLM API"
-          badge={<StatusBadge variant="rose"><BrainCircuit className="h-3 w-3" /> Grounded Rule Engine</StatusBadge>}
+          titleClassName="text-lg"
+          subtitleClassName="text-sm"
+          badge={<StatusBadge variant="rose" className="text-xs"><BrainCircuit className="h-3.5 w-3.5" /> Grounded Rule Engine</StatusBadge>}
         >
           <form
             onSubmit={(e) => {
               e.preventDefault();
               if (question.trim()) answerQuestion(question);
             }}
-            className="mb-3 flex gap-2"
+            className="mb-4 flex gap-2.5"
           >
             <input
               type="text"
@@ -181,17 +183,17 @@ export const DecisionIntelligencePage: React.FC<{ bootstrap: ExecutiveBootstrap 
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder="Ask about top categories, late sellers, delays vs reviews, states, segments, data quality..."
-              className="flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-xs text-ink-primary focus:border-[var(--accent-rose)] focus:outline-none"
+              className="flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-sm text-ink-primary focus:border-[var(--accent-rose)] focus:outline-none"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#C9A45C] to-[#D88FA6] px-4 py-2 text-xs font-semibold text-[#100D12]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#C9A45C] to-[#D88FA6] px-5 py-2.5 text-sm font-semibold text-[#100D12]"
             >
-              <Send className="h-3.5 w-3.5" /> Ask
+              <Send className="h-4 w-4" /> Ask
             </button>
           </form>
 
-          <div className="mb-4 flex flex-wrap gap-1.5">
+          <div className="mb-4 flex flex-wrap gap-2">
             {PRESET_QUESTIONS.map((pq) => (
               <button
                 key={pq}
@@ -200,19 +202,19 @@ export const DecisionIntelligencePage: React.FC<{ bootstrap: ExecutiveBootstrap 
                   setQuestion(pq);
                   answerQuestion(pq);
                 }}
-                className="rounded-full border border-[var(--border-subtle)] px-2.5 py-1 text-[11px] text-ink-muted hover:border-[var(--accent-gold)]/50 hover:text-ink-primary"
+                className="rounded-full border border-[var(--border-subtle)] px-3 py-1.5 text-[13px] text-ink-secondary hover:border-[var(--accent-gold)]/50 hover:text-ink-primary"
               >
                 {pq}
               </button>
             ))}
           </div>
 
-          <div className="max-h-72 space-y-3 overflow-y-auto pr-1 text-xs">
+          <div className="max-h-96 space-y-3.5 overflow-y-auto pr-1">
             {qaHistory.map((item, idx) => (
-              <div key={idx} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 p-3.5">
-                <div className="font-semibold text-[var(--accent-gold)]">Q: {item.q}</div>
-                <p className="mt-1.5 leading-relaxed text-ink-primary">{item.answer}</p>
-                <div className="mt-1.5 text-[10px] font-mono text-ink-muted">Verified Source: {item.source}</div>
+              <div key={idx} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 p-4">
+                <div className="text-base font-semibold text-[var(--accent-gold)]">Q: {item.q}</div>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-primary">{item.answer}</p>
+                <div className="mt-2 font-mono text-xs text-ink-muted">Verified Source: {item.source}</div>
               </div>
             ))}
           </div>
@@ -223,20 +225,22 @@ export const DecisionIntelligencePage: React.FC<{ bootstrap: ExecutiveBootstrap 
           className="xl:col-span-5"
           title="Hypothetical What-If Scenario Simulator"
           subtitle="Explore illustrative sensitivities (simulations only, not causal predictions)"
-          badge={<StatusBadge variant="warning"><Sliders className="h-3 w-3" /> Simulation</StatusBadge>}
+          titleClassName="text-lg"
+          subtitleClassName="text-sm"
+          badge={<StatusBadge variant="warning" className="text-xs"><Sliders className="h-3.5 w-3.5" /> Simulation</StatusBadge>}
           actions={
             <button
               type="button"
               onClick={() =>
                 setSim({ aovPct: 0, volumePct: 0, freightPct: 0, cancelDeltaPp: 0, onTimeDeltaPp: 0, repeatDeltaPp: 0 })
               }
-              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-2 py-1 text-[11px] text-ink-muted hover:text-ink-primary"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink-primary"
             >
-              <RotateCcw className="h-3 w-3" /> Reset
+              <RotateCcw className="h-3.5 w-3.5" /> Reset
             </button>
           }
         >
-          <div className="space-y-3 text-xs">
+          <div className="space-y-3.5 text-sm">
             {(
               [
                 ["aovPct", "Average Order Value", -25, 25, "%"],
@@ -247,7 +251,7 @@ export const DecisionIntelligencePage: React.FC<{ bootstrap: ExecutiveBootstrap 
                 ["repeatDeltaPp", "Repeat Customer Rate Shift", -1, 10, " pp"],
               ] as const
             ).map(([k, label, min, max, unit]) => (
-              <label key={k} className="block space-y-1">
+              <label key={k} className="block space-y-1.5">
                 <div className="flex justify-between">
                   <span className="text-ink-secondary">{label}</span>
                   <span className="font-mono font-semibold text-[var(--accent-rose)]">
@@ -268,28 +272,28 @@ export const DecisionIntelligencePage: React.FC<{ bootstrap: ExecutiveBootstrap 
               </label>
             ))}
 
-            <div className="mt-4 divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--accent-gold)]/30 bg-[var(--bg-elevated)] p-3">
-              <div className="flex justify-between py-1">
+            <div className="mt-4 divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--accent-gold)]/30 bg-[var(--bg-elevated)] p-3.5 text-sm">
+              <div className="flex items-center justify-between py-1.5">
                 <span className="text-ink-muted">Simulated GMV (vs {formatBRL(bootstrap.baseline_kpis.total_gmv, true)})</span>
-                <span className="tabular-nums font-bold text-[var(--accent-gold)]">
+                <span className="tabular-nums text-base font-bold text-[var(--accent-gold)]">
                   {formatBRL(simulation.gmv, true)}
                 </span>
               </div>
-              <div className="flex justify-between py-1">
+              <div className="flex items-center justify-between py-1.5">
                 <span className="text-ink-muted">Simulated Orders</span>
                 <span className="tabular-nums font-semibold">{formatNumber(simulation.orders)}</span>
               </div>
-              <div className="flex justify-between py-1">
+              <div className="flex items-center justify-between py-1.5">
                 <span className="text-ink-muted">Simulated Freight</span>
                 <span className="tabular-nums">{formatBRL(simulation.freight, true)}</span>
               </div>
-              <div className="flex justify-between py-1">
+              <div className="flex items-center justify-between py-1.5">
                 <span className="text-ink-muted">Simulated On-Time / Review</span>
                 <span className="tabular-nums">
                   {formatPct(simulation.onTime, 1)} · {formatRating(simulation.review)}
                 </span>
               </div>
-              <div className="flex justify-between py-1">
+              <div className="flex items-center justify-between py-1.5">
                 <span className="text-ink-muted">Simulated Repeat Buyers</span>
                 <span className="tabular-nums">{formatNumber(simulation.repeatCustomers)} ({formatPct(simulation.repeatRate, 2)})</span>
               </div>
@@ -302,33 +306,38 @@ export const DecisionIntelligencePage: React.FC<{ bootstrap: ExecutiveBootstrap 
       <GlassCard
         title="Consulting-Grade Strategic Insights Registry"
         subtitle="Each finding combines calculated evidence, benchmark comparisons, business implications, actions, and explicit data limitations"
-        badge={<StatusBadge variant="gold"><Sparkles className="h-3 w-3" /> 6 Core Findings</StatusBadge>}
+        titleClassName="text-lg"
+        subtitleClassName="text-sm"
+        badge={<StatusBadge variant="gold" className="text-xs"><Sparkles className="h-3.5 w-3.5" /> 6 Core Findings</StatusBadge>}
       >
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {bootstrap.insights.map((ins) => (
             <article
               key={ins.id}
-              className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-4 text-xs"
+              className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-5 text-sm"
             >
               <div>
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <StatusBadge variant={ins.severity === "risk" ? "negative" : ins.severity === "opportunity" ? "positive" : "info"}>
+                <div className="mb-2.5 flex items-center justify-between gap-2">
+                  <StatusBadge
+                    variant={ins.severity === "risk" ? "negative" : ins.severity === "opportunity" ? "positive" : "info"}
+                    className="text-xs"
+                  >
                     {ins.category}
                   </StatusBadge>
-                  <span className="font-mono text-[10px] text-ink-muted">{ins.id}</span>
+                  <span className="font-mono text-xs text-ink-muted">{ins.id}</span>
                 </div>
-                <h3 className="text-sm font-semibold text-ink-primary">{ins.title}</h3>
-                <div className="mt-2 rounded-lg border border-[var(--accent-gold)]/20 bg-[var(--accent-gold)]/[0.06] px-2.5 py-1.5 font-mono text-[11px] text-[var(--accent-gold)]">
+                <h3 className="text-base font-semibold leading-snug text-ink-primary">{ins.title}</h3>
+                <div className="mt-2.5 rounded-lg border border-[var(--accent-gold)]/20 bg-[var(--accent-gold)]/[0.06] px-3 py-2 font-mono text-[13px] text-[var(--accent-gold)]">
                   {ins.supporting_metric}
                 </div>
-                <dl className="mt-3 space-y-1.5 text-[11px] leading-relaxed">
+                <dl className="mt-3.5 space-y-2 text-sm leading-relaxed">
                   <div><dt className="inline font-semibold text-ink-primary">Observation: </dt><dd className="inline text-ink-secondary">{ins.observation}</dd></div>
                   <div><dt className="inline font-semibold text-ink-primary">Comparison: </dt><dd className="inline text-ink-secondary">{ins.comparison}</dd></div>
                   <div><dt className="inline font-semibold text-ink-primary">Implication: </dt><dd className="inline text-ink-secondary">{ins.implication}</dd></div>
                   <div><dt className="inline font-semibold text-[var(--accent-rose)]">Recommended Action: </dt><dd className="inline text-ink-primary">{ins.recommended_action}</dd></div>
                 </dl>
               </div>
-              <div className="mt-3 border-t border-[var(--border-subtle)] pt-2 text-[10px] text-ink-muted">
+              <div className="mt-3.5 border-t border-[var(--border-subtle)] pt-2.5 text-xs text-ink-muted">
                 Limitation: {ins.limitation}
               </div>
             </article>
@@ -336,7 +345,7 @@ export const DecisionIntelligencePage: React.FC<{ bootstrap: ExecutiveBootstrap 
         </div>
       </GlassCard>
 
-      <MethodNote title="Simulation & Assistant Transparency">
+      <MethodNote title="Simulation & Assistant Transparency" className="text-sm leading-relaxed">
         The default Decision Assistant uses deterministic query matching against verified local datasets (zero API keys
         exposed). What-If Scenario outputs are linear/multiplicative illustrative simulations (including a +0.021★ per
         +1pp on-time sensitivity heuristic) and must not be interpreted as causal forecasts.
