@@ -1,0 +1,6 @@
+duckdb>=2.0.0
+polars>=2.0.0
+pyarrow>=24.0.0
+scikit-learn>=1.8.0
+scipy>=1.16.0
+numpy>=2.0.0

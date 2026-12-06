@@ -1,0 +1,24 @@
+# Dependencies & environments
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Build outputs
+dist/
+.vite/
+
+# Testing & logs
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
